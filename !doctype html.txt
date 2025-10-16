@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>¿te atreverias🫴? 💖</title>
+  <style>
+    :root{ --bg:#0f172a; --card:#0b1220; --accent:#ff477e; --accent2:#ffd166; --muted:#94a3b8 }
+    *{box-sizing:border-box;font-family:Inter, system-ui, Arial, sans-serif}
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#071024 0%, #071a2a 100%);color:#e6eef8}
+    .card{width:90%;max-width:760px;background:linear-gradient(180deg,rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:28px;border-radius:16px;box-shadow:0 10px 30px rgba(2,6,23,0.6);text-align:center}
+    h1{margin:0 0 8px;font-size:1.8rem}
+    p.lead{margin:0 0 20px;color:var(--muted)}
+
+    .field{position:relative;height:220px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));display:flex;align-items:center;justify-content:center}
+    .btn-area{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+
+    button{cursor:pointer;border:0;padding:14px 26px;border-radius:999px;font-weight:700;font-size:1rem;transition:transform .12s ease, box-shadow .12s ease}
+    .btn-yes{background:linear-gradient(90deg,var(--accent), #ff7aa3);color:white;box-shadow:0 6px 18px rgba(255,71,126,0.18)}
+    .btn-no{background:transparent;color:#dbeafe;border:2px solid rgba(255,255,255,0.06)}
+
+    .btn-yes,.btn-no{position:absolute}
+
+    .hint{margin-top:18px;color:var(--muted);font-size:0.9rem}
+
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:linear-gradient(0deg, rgba(2,6,23,0.6), rgba(2,6,23,0.6));}
+    .modal.open{display:flex}
+    .modal-card{background:linear-gradient(180deg,#071429,#0b1b2c);padding:22px;border-radius:12px;min-width:320px;max-width:520px;text-align:center;box-shadow:0 8px 40px rgba(1,10,25,0.7)}
+    .modal-card h2{margin:0 0 8px}
+    .modal-card p{color:var(--muted)}
+    .close{margin-top:12px;padding:10px 16px;border-radius:8px;background:#13233b;color:#dff0ff;border:0}
+
+    .floating-heart{position:fixed;pointer-events:none;font-size:20px;transform:translateY(0);opacity:1}
+
+    @media (max-width:520px){
+      .card{padding:18px}
+      .field{height:200px}
+      button{padding:12px 20px}
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>¿Te atreverias🫴?🌹 </h1>
+    <p class="lead">Piénsalo bien... solo hay una respuesta correcta 😜</p>
+
+    <div class="field" id="field">
+      <div class="btn-area" id="area">
+        <button id="yes" class="btn-yes">Sí</button>
+        <button id="no" class="btn-no">No</button>
+      </div>
+    </div>
+
+    <div class="hint">Pasa el ratón sobre <em>No</em> si te atreves… o simplemente presiona <strong>Sí</strong>.</div>
+  </div>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card">
+      <h2>¡Perfecto! 💖</h2>
+      <p>Gracias por decir que sí. Eres increíble — guarda este momento ✨</p>
+      <button class="close" id="closeBtn">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('no');
+    const yesBtn = document.getElementById('yes');
+    const area = document.getElementById('area');
+    const modal = document.getElementById('modal');
+    const closeBtn = document.getElementById('closeBtn');
+
+    function placeInitial(){
+      const w = area.clientWidth; const h = area.clientHeight;
+      yesBtn.style.left = (w*0.25 - yesBtn.offsetWidth/2) + 'px';
+      yesBtn.style.top  = (h/2 - yesBtn.offsetHeight/2) + 'px';
+      noBtn.style.left  = (w*0.75 - noBtn.offsetWidth/2) + 'px';
+      noBtn.style.top   = (h/2 - noBtn.offsetHeight/2) + 'px';
+    }
+    window.addEventListener('load', placeInitial);
+    window.addEventListener('resize', placeInitial);
+
+    function moveNoRandom(){
+      const pad = 8;
+      const aw = area.clientWidth - noBtn.offsetWidth - pad*2;
+      const ah = area.clientHeight - noBtn.offsetHeight - pad*2;
+      const nx = Math.max(0, Math.floor(Math.random()*aw) + pad);
+      const ny = Math.max(0, Math.floor(Math.random()*ah) + pad);
+      noBtn.style.left = nx + 'px';
+      noBtn.style.top  = ny + 'px';
+    }
+
+    let moveCount = 0;
+    noBtn.addEventListener('mouseenter', (e)=>{
+      moveCount++;
+
+      // 1️⃣ Movimiento aleatorio
+      moveNoRandom();
+
+      // 2️⃣ Rotación loca
+      noBtn.style.transition = 'transform 0.2s ease';
+      noBtn.style.transform = `rotate(${Math.random()*360}deg)`;
+
+      // 3️⃣ Salto rápido y vibración
+      noBtn.style.transform += ` translate(${Math.random()*30-15}px, ${Math.random()*30-15}px)`;
+
+      // 4️⃣ Desaparecer y reaparecer
+      noBtn.style.opacity = '0';
+      setTimeout(() => { moveNoRandom(); noBtn.style.opacity = '1'; }, 150);
+
+      // 5️⃣ Intercambio ocasional con el botón Sí
+      if(moveCount % 4 === 0){
+        const tmpLeft = yesBtn.style.left; const tmpTop = yesBtn.style.top;
+        yesBtn.style.left = noBtn.style.left; yesBtn.style.top = noBtn.style.top;
+        noBtn.style.left = tmpLeft; noBtn.style.top = tmpTop;
+      }
+    });
+
+    noBtn.setAttribute('tabindex', '-1');
+    noBtn.addEventListener('touchstart', ()=>{ moveNoRandom(); });
+    noBtn.addEventListener('click', ()=>{ alert('¡Vaya! Lo lograste... pero ¿estás seguro? 😅'); });
+
+    yesBtn.addEventListener('click', ()=>{ openModal(); launchHearts(); });
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModal(); });
+
+    function openModal(){ modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); }
+    function closeModal(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); }
+
+    function launchHearts(){
+      const colors = ['#ff477e','#ff9bb3','#ffd166'];
+      const count = 20;
+      for(let i=0;i<count;i++){
+        setTimeout(()=>{
+          const span = document.createElement('div');
+          span.className = 'floating-heart';
+          span.style.left = (50 + (Math.random()-0.5)*60) + 'vw';
+          span.style.bottom = '-10vh';
+          span.style.fontSize = (12 + Math.random()*28) + 'px';
+          span.style.opacity = Math.random()*0.6 + 0.4;
+          span.textContent = '❤';
+          document.body.appendChild(span);
+          const rise = 2800 + Math.random()*1800;
+          const start = performance.now();
+          function frame(t){
+            const progress = (t - start)/rise;
+            span.style.transform = `translateY(${ -progress*120 }vh) translateX(${Math.sin(progress*6 + i)*6}vw)`;
+            span.style.opacity = String(1 - progress);
+            if(progress < 1) requestAnimationFrame(frame);
+            else span.remove();
+          }
+          requestAnimationFrame(frame);
+        }, i*70);
+      }
+    }
+
+    noBtn.addEventListener('focus', moveNoRandom);
+    let focusAttempts = 0;
+    noBtn.addEventListener('keydown', (e)=>{ focusAttempts++; if(focusAttempts > 6){ noBtn.setAttribute('tabindex','0'); noBtn.focus(); } });
+  </script>
+</body>
+</html>
